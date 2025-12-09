@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<fragment xmlns="http://jmix.io/schema/ui/fragment">
+    <data>
+        <collection id="activeUsersDc" class="ps.izumi.jmix.sample.cfconflict.entity.User">
+            <loader id="activeUsersDl">
+                <query>
+                    <![CDATA[select u from User u where u.active = true]]>
+                </query>
+            </loader>
+            <fetchPlan extends="_base"/>
+        </collection>
+    </data>
+
+    <layout expand="fragmentUsersTable" margin="true,false,false,false">
+        <table id="fragmentUsersTable" dataContainer="activeUsersDc" width="100%">
+            <columns>
+                <column id="username"/>
+                <column id="firstName"/>
+                <column id="lastName"/>
+            </columns>
+            <buttonsPanel id="buttonsPanel">
+                <pagination id="pagination"
+                            itemsPerPageVisible="true"
+                            itemsPerPageOptions="10, 20, 50, 100, 500, 1000, 5000"
+                            css="float: right">
+                    <loaderProvider loaderId="activeUsersDl"/>
+                </pagination>
+            </buttonsPanel>
+        </table>
+    </layout>
+</fragment>
